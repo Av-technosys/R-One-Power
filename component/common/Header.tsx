@@ -26,13 +26,19 @@ export default function Header() {
 
   const isLightHeader = pathname?.startsWith("/blog")
 
-  const headerBgClass = scrolled
-    ? "bg-white/80 backdrop-blur-md text-[#1E88E5] shadow-sm"
+  const headerSurfaceClass = scrolled
+    ? "bg-white/80 backdrop-blur-md"
     : isLightHeader
-    ? "bg-white/70 backdrop-blur-md text-gray-800 shadow-xs border-b border-gray-100/70"
-    : "bg-transparent text-white"
+    ? "bg-white/70 backdrop-blur-md"
+    : "bg-transparent"
 
-  const navTextClass = `${scrolled ? "text-gray-700" : isLightHeader ? "text-gray-800" : "text-white"} transition-colors duration-200 hover:text-[#FDEA00] focus-visible:text-[#FDEA00]`
+  const headerBgClass = scrolled
+    ? `${headerSurfaceClass} text-[#1E88E5] shadow-sm`
+    : isLightHeader
+    ? `${headerSurfaceClass} text-gray-800 shadow-xs border-b border-gray-100/70`
+    : `${headerSurfaceClass} text-white`
+
+  const navTextClass = `${scrolled ? "text-gray-700" : isLightHeader ? "text-gray-800" : "text-white hover:text-[#FDEA00] focus-visible:text-[#FDEA00]"} transition-colors duration-200`
 
   return (
     <header className={`fixed mx-auto top-0 left-0 right-0 font-inter z-50 flex items-center justify-between px-4 md:px-10 py-1 2xl:py-2 transition-all duration-300 ${headerBgClass}`}>
@@ -54,6 +60,8 @@ export default function Header() {
           <details
             key={item}
             className="relative"
+            onMouseEnter={(event) => { event.currentTarget.open = true }}
+            onMouseLeave={(event) => { event.currentTarget.open = false }}
             onBlur={(event) => {
               if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false
             }}
@@ -64,19 +72,22 @@ export default function Header() {
               }
             }}
           >
-            <summary className={`${navTextClass} flex cursor-pointer list-none items-center gap-1 py-2 [&::-webkit-details-marker]:hidden`}>
+            <summary className={`${navTextClass} relative group flex cursor-pointer list-none items-center gap-1 py-2 [&::-webkit-details-marker]:hidden`}>
               Services <IconChevronDown size={16} />
             </summary>
-            <div className="absolute left-0 top-full w-60 rounded-xl border border-slate-100 bg-white py-2 text-gray-700 shadow-xl">
+            <div className="absolute left-0 top-full w-60 rounded-xl border border-gray-100 bg-white py-2 text-gray-700 shadow-xl">
               {servicesData.map((service) => (
                 <Link
                   key={service.href}
                   href={service.href}
                   aria-current={pathname === service.href ? "page" : undefined}
                   onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}
-                  className="block px-5 py-3 transition-colors duration-200 hover:text-[#FDEA00] focus-visible:text-[#FDEA00]"
+                  className="group block px-5 py-3"
                 >
-                  {service.tabLabel}
+                  <span className="relative inline-block pb-1">
+                    {service.tabLabel}
+                    <span aria-hidden="true" className="absolute bottom-0 left-0 h-0.5 w-0 bg-[#FDEA00] transition-all group-hover:w-full group-focus-visible:w-full" />
+                  </span>
                 </Link>
               ))}
             </div>
@@ -88,7 +99,7 @@ export default function Header() {
             className={`${navTextClass} transition-all relative group py-2`}
           >
             {item}
-            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#FDEA00] transition-all group-hover:w-full"></span>
+            <span aria-hidden="true" className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#FDEA00] transition-all group-hover:w-full group-focus-visible:w-full"></span>
           </Link>
         ))}
       </nav>
