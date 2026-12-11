@@ -40,7 +40,7 @@ export default function BrandsSection() {
       {/* Background */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="https://dg2suxnbcr839.cloudfront.net/public/rone001/website_media/logo-bg.png"
+          src="/optimized/logo-bg.webp"
           alt="Solar Background"
           fill
           className="object-cover"

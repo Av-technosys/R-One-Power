@@ -4,6 +4,12 @@ import React, { useState } from "react"
 import { usePathname } from "next/navigation"
 import AdminSidebar from "@/component/admin/AdminSidebar"
 import { IconMenu2 } from "@tabler/icons-react"
+import { Geist_Mono } from "next/font/google"
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+})
 
 export default function AdminLayout({
   children,
@@ -15,11 +21,11 @@ export default function AdminLayout({
 
   // If on login page, render children directly without admin sidebar
   if (pathname === "/admin/login") {
-    return <>{children}</>
+    return <div className={geistMono.variable}>{children}</div>
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 font-inter">
+    <div className={`${geistMono.variable} min-h-screen bg-[#F8FAFC] text-slate-900 font-inter`}>
       {/* Admin Sidebar */}
       <AdminSidebar
         mobileOpen={mobileOpen}

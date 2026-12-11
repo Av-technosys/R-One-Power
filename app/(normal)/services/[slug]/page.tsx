@@ -30,13 +30,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       title,
       description,
-      images: [service.image],
+      images: [new URL(service.image, "https://www.r1power.com").href],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [service.image],
+      images: [new URL(service.image, "https://www.r1power.com").href],
     },
   }
 }

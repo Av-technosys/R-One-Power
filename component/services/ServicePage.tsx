@@ -1,7 +1,7 @@
 import HeroSection from '@/component/hero section/hero'
 import ServiceGrid from '@/component/services/ServiceGrid'
 import ServiceTabs from '@/component/services/ServiceTabs'
-import service_bg from '@/public/service-bg.jpg'
+import service_bg from '@/public/optimized/service-bg.webp'
 import React, { Suspense } from 'react'
 
 export default function ServicePage({ serviceId }: { serviceId?: string }) {

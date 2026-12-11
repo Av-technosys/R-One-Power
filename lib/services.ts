@@ -7,7 +7,7 @@ export const servicesData = [
     metaDescription: "Switch to rooftop solar and cut your monthly electricity bill. MNRE-certified installation, Tier-1 panels and a 25-year warranty. Get your quote today.",
     tabLabel: "Residential Solar",
     title: "Residential Rooftop Solar Solutions",
-    image: "https://dg2suxnbcr839.cloudfront.net/public/rone001/services/residential.jpeg",
+    image: "/optimized/services/residential.webp",
     description:
       "R-ONE Power delivers residential rooftop solar systems with complete EPC support, subsidy guidance, premium Tier-1 components and long-term energy savings for homeowners across Rajasthan.",
 
@@ -35,7 +35,7 @@ export const servicesData = [
     metaDescription: "Offices, showrooms and warehouses pay less for power with commercial solar. R-One Power plans, installs and supports your system end to end.",
     tabLabel: "Commercial Solar",
     title: "Commercial & Industrial Solar Power Projects",
-    image: "https://dg2suxnbcr839.cloudfront.net/public/rone001/services/comercial.jpeg",
+    image: "/optimized/services/comercial.webp",
     description:
       "We provide high-performance commercial solar power solutions for offices, hotels, schools, hospitals and industrial facilities designed to reduce operational electricity costs and improve energy efficiency.",
 
@@ -63,7 +63,7 @@ export const servicesData = [
     metaDescription: "Bring down heavy energy costs at your factory or plant with large-scale solar. Tier-1 equipment, MNRE-certified EPC and 800+ installations behind us.",
     tabLabel: "Industrial Solar",
     title: "Industrial Solar & PM Kusum Projects",
-    image: "https://dg2suxnbcr839.cloudfront.net/public/rone001/services/industry.jpeg",
+    image: "/optimized/services/industry.webp",
     description:
       "R-ONE Power executes large-scale industrial solar and PM Kusum projects with complete planning, installation, commissioning and long-term technical support for reliable clean energy generation.",
 
@@ -91,7 +91,7 @@ export const servicesData = [
     metaDescription: "Keep lights, fans and appliances running through outages. Add battery storage to your solar setup and use your own clean power day or night.",
     tabLabel: "Battery Storage",
     title: "Hybrid Solar & Battery Storage Systems",
-    image: "https://dg2suxnbcr839.cloudfront.net/public/rone001/services/battery.jpeg",
+    image: "/optimized/services/battery.webp",
     description:
       "We offer hybrid and battery storage solutions designed for uninterrupted power backup, energy independence and reliable solar performance in residential, commercial and remote applications.",
 
@@ -119,7 +119,7 @@ export const servicesData = [
     metaDescription: "Dusty panels and loose connections quietly cut your savings. R-One Power's solar AMC keeps your system cleaned, checked and performing.",
     tabLabel: "Solar AMC",
     title: "Solar AMC & Operation Maintenance Services",
-    image: "https://dg2suxnbcr839.cloudfront.net/public/rone001/services/amc.jpeg",
+    image: "/optimized/services/amc.webp",
     description:
       "Our AMC and operation maintenance services ensure maximum solar plant efficiency, reduced downtime and long-term performance through preventive inspections and expert technical support.",
 
@@ -147,7 +147,7 @@ export const servicesData = [
     metaDescription: "Send surplus solar units back to the grid and see them offset your bill. R-One Power guides you through net metering paperwork and approvals.",
     tabLabel: "Net Metering",
     title: "Net Metering & Solar Consultancy Services",
-    image: "https://dg2suxnbcr839.cloudfront.net/public/rone001/services/matering.jpeg",
+    image: "/optimized/services/matering.webp",
     description:
       "We provide complete net metering assistance, solar consultancy and technical support services to simplify approvals, improve system performance and maximize long-term savings.",
 

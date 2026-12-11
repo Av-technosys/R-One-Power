@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import ProjectGrid from '@/component/gallery/ProjectGrid';
 import HeroSection from '@/component/hero section/hero';
-import gallery_bg from '@/public/gallery-bg.png'
+import gallery_bg from '@/public/optimized/gallery-bg.webp'
 
 import React from 'react'
 

@@ -8,10 +8,10 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
 
 const projects = [
-  { title: "Jaipur", img: "https://dg2suxnbcr839.cloudfront.net/public/rone001/website_media/solar-1.png" },
+  { title: "Jaipur", img: "/optimized/solar-1.webp" },
   { title: "Ajmer", img: "https://dg2suxnbcr839.cloudfront.net/public/rone001/website_media/solar-2.png" },
   { title: "Udaipur", img: "https://dg2suxnbcr839.cloudfront.net/public/rone001/website_media/solar-3.png" },
-  { title: "Jaipur", img: "https://dg2suxnbcr839.cloudfront.net/public/rone001/website_media/solar-1.png" },
+  { title: "Jaipur", img: "/optimized/solar-1.webp" },
   { title: "Bikaner", img: "https://dg2suxnbcr839.cloudfront.net/public/rone001/website_media/solar-2.png" },
 ]
 
