@@ -1,9 +1,5 @@
 import type { Metadata } from 'next'
-import HeroSection from '@/component/hero section/hero'
-import ServiceGrid from '@/component/services/ServiceGrid'
-import ServiceTabs from '@/component/services/ServiceTabs'
-import service_bg from '@/public/service-bg.jpg'
-import React, { Suspense } from 'react'
+import ServicePage from '@/component/services/ServicePage'
 
 export const metadata: Metadata = {
   title: 'Solar installation Services Across India | R-One Power',
@@ -35,28 +31,11 @@ export const metadata: Metadata = {
   },
 }
 
-const page = () => {
-  return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <div>
-        <HeroSection
-          image={service_bg}
-          badgeText="End-to-End Renewable Energy Solutions"
-          heading={
-            <>
-              Reliable <span className="text-[#FDEA00]">Solar Solutions </span>for Homes, Businesses & Industries
-            </>
-          }
-          subtitle="End-to-end solar services from design and installation to maintenance and monitoring."
-          overlay="blue"
-          badgeVariant="yellow"
-        />
-      </div>
-
-      <ServiceTabs/>
-      <ServiceGrid/>
-    </Suspense>
-  )
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ tab?: string | string[] }>
+}) {
+  const { tab } = await searchParams
+  return <ServicePage serviceId={typeof tab === 'string' ? tab : undefined} />
 }
-
-export default page

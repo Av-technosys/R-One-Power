@@ -13,24 +13,28 @@ import Link from "next/link"
 const services = [
   {
     title: "Residential Solar Solutions",
+    href: "/services/residential-solar",
     desc: "Efficient rooftop solar systems for homes designed to reduce electricity costs, improve energy independence, and support sustainable living.",
     icon: <IconHome size={28} />,
     bgColor: "bg-[#22C55E]",
   },
   {
     title: "Commercial Solar Projects",
+    href: "/services/commercial-solar",
     desc: "Customized solar solutions for offices, institutions, and commercial spaces focused on operational savings and long-term energy efficiency.",
     icon: <IconBuildingStore size={28} />,
     bgColor: "bg-[#F59E0B]",
   },
   {
     title: "Industrial Solar EPC",
+    href: "/services/industrial-solar",
     desc: "High-capacity industrial solar projects with complete EPC execution, quality engineering, and dependable system performance.",
     icon: <IconBuildingStore size={28} />,
     bgColor: "bg-[#06B6D4]",
   },
   {
     title: "Hybrid & Backup Systems",
+    href: "/services/battery-storage",
     desc: "Advanced hybrid solar and battery backup solutions for uninterrupted power supply and improved energy reliability.",
     icon: <IconBatteryCharging size={28} />,
     bgColor: "bg-[#EC4899]",
@@ -100,7 +104,7 @@ Comprehensive renewable energy solutions designed for residential, commercial, a
               </div>
 
               {/* Learn More Link */}
-              <Link href="/services">
+              <Link href={service.href}>
                 <button className="mt-8 flex items-center gap-2 text-[#1E88E5] font-bold text-sm hover:gap-3 transition-all">
                   Learn More <IconArrowRight size={16} />
                 </button>

@@ -2,12 +2,14 @@
 
 import {
   IconMenu2,
+  IconChevronDown,
   IconBrandWhatsapp,
   IconPhone,
 } from "@tabler/icons-react"
 
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
+import { servicesData } from "@/lib/services"
 import {
   Sheet,
   SheetContent,
@@ -22,6 +24,7 @@ export default function MobileMenu() {
     { name: "About", href: "/about" },
     { name: "Services", href: "/services" },
     { name: "Gallery", href: "/gallery" },
+    { name: "Blog", href: "/blog" },
     { name: "Contact", href: "/contact" },
   ]
 
@@ -43,7 +46,7 @@ export default function MobileMenu() {
       >
         <SheetTitle className="sr-only">Menu</SheetTitle>
 
-        <div className="flex flex-col h-full">
+        <div className="flex flex-col h-full overflow-y-auto">
 
           {/* Logo */}
           <div className="px-6 py-5 border-b flex items-center">
@@ -56,11 +59,26 @@ export default function MobileMenu() {
 
           {/* Navigation */}
           <nav className="flex flex-col px-6 py-5 font-inter">
-            {navItems.map((item) => (
+            {navItems.map((item) => item.name === "Services" ? (
+              <details key={item.name} className="border-b border-gray-100">
+                <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-[17px] font-medium text-gray-800 [&::-webkit-details-marker]:hidden">
+                  Services <IconChevronDown size={18} />
+                </summary>
+                <div className="pb-3 pl-3">
+                  {servicesData.map((service) => (
+                    <SheetClose asChild key={service.href}>
+                      <Link href={service.href} className="block py-3 text-sm font-medium text-gray-700 hover:text-[#FDEA00]">
+                        {service.tabLabel}
+                      </Link>
+                    </SheetClose>
+                  ))}
+                </div>
+              </details>
+            ) : (
               <SheetClose asChild key={item.name}>
                 <Link
                   href={item.href}
-                  className="text-[17px] font-medium text-gray-800 hover:text-[#1E88E5] transition-all duration-200 py-4 border-b border-gray-100"
+                  className="text-[17px] font-medium text-gray-800 hover:text-[#FDEA00] transition-all duration-200 py-4 border-b border-gray-100"
                 >
                   {item.name}
                 </Link>
@@ -101,7 +119,7 @@ export default function MobileMenu() {
             {/* Email */}
             <a
               href="mailto:sales@r1power.com"
-              className="text-sm text-center text-gray-600 hover:text-[#1E88E5] transition-colors break-all"
+              className="text-sm text-center text-gray-600 hover:text-[#FDEA00] transition-colors break-all"
             >
               sales@r1power.com
             </a>

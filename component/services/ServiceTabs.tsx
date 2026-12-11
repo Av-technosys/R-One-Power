@@ -1,7 +1,8 @@
 "use client"
 import QuoteForm from "@/component/Quote/Quote"
-import React, { useState, useEffect } from "react"
-import { useSearchParams } from "next/navigation"
+import React, { useState } from "react"
+import Link from "next/link"
+import { servicesData } from "@/lib/services"
 import { motion, AnimatePresence, HTMLMotionProps } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import {
@@ -11,184 +12,9 @@ import {
   IconArrowRight
 } from "@tabler/icons-react"
 
-const servicesData = [
-  {
-    id: "pm-surya-ghar",
-    tabLabel: "Residential Solar",
-    icon: <IconHome size={18} />,
-    title: "Residential Rooftop Solar Solutions",
-    image: "https://dg2suxnbcr839.cloudfront.net/public/rone001/services/residential.jpeg",
-    description:
-      "R-ONE Power delivers residential rooftop solar systems with complete EPC support, subsidy guidance, premium Tier-1 components and long-term energy savings for homeowners across Rajasthan.",
 
-    features: [
-      "Residential rooftop solar installation",
-      "PM Surya Ghar subsidy assistance",
-      "Net metering approval support",
-      "Tier-1 solar panels & inverters",
-      "Lower monthly electricity bills",
-      "Complete installation & maintenance support",
-    ],
-
-    stats: [
-      { label: "Savings", value: "Up to 90%" },
-      { label: "Warranty", value: "25 Years" },
-      { label: "Subsidy", value: "Available" },
-    ],
-  },
-
-  {
-    id: "commercial-industrial",
-    tabLabel: "Commercial Solar",
-    icon: <IconBuildingCommunity size={18} />,
-    title: "Commercial & Industrial Solar Power Projects",
-    image: "https://dg2suxnbcr839.cloudfront.net/public/rone001/services/comercial.jpeg",
-    description:
-      "We provide high-performance commercial solar power solutions for offices, hotels, schools, hospitals and industrial facilities designed to reduce operational electricity costs and improve energy efficiency.",
-
-    features: [
-      "Commercial rooftop solar systems",
-      "Industrial solar EPC solutions",
-      "Customized project engineering",
-      "High-efficiency Tier-1 equipment",
-      "Fast project execution",
-      "Long-term operational savings",
-    ],
-
-    stats: [
-      { label: "Project Type", value: "Commercial" },
-      { label: "Savings", value: "High ROI" },
-      { label: "Execution", value: "Fast" },
-    ],
-  },
-
-  {
-    id: "pm-kusum",
-    tabLabel: "Industrial Solar",
-    icon: <IconBuildingCommunity size={18} />,
-    title: "Industrial Solar & PM Kusum Projects",
-    image: "https://dg2suxnbcr839.cloudfront.net/public/rone001/services/industry.jpeg",
-    description:
-      "R-ONE Power executes large-scale industrial solar and PM Kusum projects with complete planning, installation, commissioning and long-term technical support for reliable clean energy generation.",
-
-    features: [
-      "PM Kusum solar project solutions",
-      "Industrial solar power plants",
-      "Ground-mounted solar systems",
-      "Project planning & commissioning",
-      "Government scheme support",
-      "Reliable after-sales service",
-    ],
-
-    stats: [
-      { label: "Capacity", value: "Large Scale" },
-      { label: "Support", value: "End-to-End" },
-      { label: "Energy", value: "Clean Power" },
-    ],
-  },
-
-  {
-    id: "hybrid-off-grid",
-    tabLabel: "Battery Storage",
-    icon: <IconBuildingCommunity size={18} />,
-    title: "Hybrid Solar & Battery Storage Systems",
-    image: "https://dg2suxnbcr839.cloudfront.net/public/rone001/services/battery.jpeg",
-    description:
-      "We offer hybrid and battery storage solutions designed for uninterrupted power backup, energy independence and reliable solar performance in residential, commercial and remote applications.",
-
-    features: [
-      "Hybrid solar system solutions",
-      "Advanced battery backup systems",
-      "Off-grid solar applications",
-      "24/7 power availability",
-      "Custom energy storage design",
-      "Reliable backup during outages",
-    ],
-
-    stats: [
-      { label: "Backup", value: "24/7" },
-      { label: "System", value: "Hybrid" },
-      { label: "Application", value: "All Sectors" },
-    ],
-  },
-
-  {
-    id: "open-access-resco",
-    tabLabel: "Solar AMC",
-    icon: <IconBuildingCommunity size={18} />,
-    title: "Solar AMC & Operation Maintenance Services",
-    image: "https://dg2suxnbcr839.cloudfront.net/public/rone001/services/amc.jpeg",
-    description:
-      "Our AMC and operation maintenance services ensure maximum solar plant efficiency, reduced downtime and long-term performance through preventive inspections and expert technical support.",
-
-    features: [
-      "Annual maintenance contracts",
-      "Preventive system inspection",
-      "Performance monitoring support",
-      "Panel cleaning & servicing",
-      "Fault diagnosis & repair",
-      "Long-term operational efficiency",
-    ],
-
-    stats: [
-      { label: "Service", value: "AMC" },
-      { label: "Monitoring", value: "24/7" },
-      { label: "Performance", value: "Optimized" },
-    ],
-  },
-
-  {
-    id: "om-consultancy",
-    tabLabel: "Net Metering",
-    icon: <IconBuildingCommunity size={18} />,
-    title: "Net Metering & Solar Consultancy Services",
-    image: "https://dg2suxnbcr839.cloudfront.net/public/rone001/services/matering.jpeg",
-    description:
-      "We provide complete net metering assistance, solar consultancy and technical support services to simplify approvals, improve system performance and maximize long-term savings.",
-
-    features: [
-      "Net metering documentation support",
-      "DISCOM approval assistance",
-      "Solar project consultancy",
-      "Technical feasibility analysis",
-      "System performance optimization",
-      "Long-term expert guidance",
-    ],
-
-    stats: [
-      { label: "Approvals", value: "Fast" },
-      { label: "Consultancy", value: "Expert" },
-      { label: "Support", value: "Complete" },
-    ],
-  },
-]
-
-export default function ServiceTabs() {
-
-  const searchParams = useSearchParams()
-
-  const [activeTab, setActiveTab] = useState(servicesData[0])
-  const [isReady, setIsReady] = useState(false)
-
-  useEffect(() => {
-    const tab = searchParams.get("tab")
-
-    if (tab) {
-      const matchedTab = servicesData.find(
-        (item) => item.id === tab
-      )
-
-      if (matchedTab) {
-        setActiveTab(matchedTab)
-      }
-    }
-
-    setIsReady(true)
-  }, [searchParams])
-
-
-
-
+export default function ServiceTabs({ serviceId }: { serviceId?: string }) {
+  const activeTab = servicesData.find((service) => service.id === serviceId) ?? servicesData[0]
 
   const [showQuoteForm, setShowQuoteForm] = useState(false)
 
@@ -198,24 +24,24 @@ export default function ServiceTabs() {
     exit: { opacity: 0, y: -20 },
     transition: { duration: 0.4, ease: "easeOut" }
   }
-  if (!isReady) return null
   return (
     <section id="services-section" className="pt-12 md:pt-20 bg-white font-inter">
       <div className="max-w-7xl mx-auto px-5 md:px-10">
 
         <div className="flex overflow-x-auto no-scrollbar md:flex-wrap md:justify-center gap-3 mb-10 pb-2">
           {servicesData.map((item) => (
-            <button
+            <Link
               key={item.id}
-              onClick={() => setActiveTab(item)}
+              href={item.href}
+              aria-current={activeTab.id === item.id ? "page" : undefined}
               className={`flex items-center shrink-0 gap-2 px-5 py-3 rounded-xl font-bold text-xs transition-all duration-300 whitespace-nowrap ${activeTab.id === item.id
                   ? "bg-[#1E88E5] text-white shadow-lg shadow-blue-200"
                   : "bg-slate-50 text-slate-500 hover:bg-slate-100"
                 }`}
             >
-              {item.icon}
+              {item.id === "pm-surya-ghar" ? <IconHome size={18} /> : <IconBuildingCommunity size={18} />}
               {item.tabLabel}
-            </button>
+            </Link>
           ))}
         </div>
 

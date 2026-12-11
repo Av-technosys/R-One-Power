@@ -1,10 +1,18 @@
 import type { MetadataRoute } from "next";
 import { getBlogs } from "@/app/actions/blogActions";
 
+import { servicesData } from "@/lib/services";
+
 const BASE_URL = "https://www.r1power.com";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
+    ...servicesData.map((service) => ({
+      url: `${BASE_URL}${service.href}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     {
       url: BASE_URL,
       lastModified: new Date(),

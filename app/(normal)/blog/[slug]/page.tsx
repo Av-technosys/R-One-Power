@@ -200,7 +200,7 @@ export default async function BlogPostPage({ params }: Props) {
                 <img
                   src={getStorageImageUrl(post.mainBannerImage)}
                   alt={post.title}
-                  className="w-full h-full object-cover"
+                  className="block w-full h-full object-contain"
                 />
               </div>
             </div>
@@ -235,12 +235,12 @@ export default async function BlogPostPage({ params }: Props) {
                     {/* Top Image */}
                     <Link
                       href={`/blog/${relatedPost.slug}`}
-                      className="block relative h-56 w-full overflow-hidden bg-slate-100"
+                      className="block relative aspect-[4/3] w-full overflow-hidden bg-slate-100"
                     >
                       <img
                         src={getStorageImageUrl(relatedPost.mainBannerImage)}
                         alt={relatedPost.title}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        className="block w-full h-full object-contain"
                       />
                     </Link>
 

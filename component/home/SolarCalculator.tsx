@@ -104,7 +104,7 @@ export default function SolarCalculator() {
   }
 
   return (
-    <section className="py-24 bg-linear-to-b from-[#F9FCFA] to-[#F4F9F6] font-inter">
+    <section   className="py-24 bg-linear-to-b from-[#F9FCFA] to-[#F4F9F6] font-inter">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         {/* Header */}
         <div className="text-center mb-16 space-y-4">
