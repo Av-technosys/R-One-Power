@@ -2,7 +2,7 @@
 import Image from 'next/image'
 import { IconMapPin, IconPhone, IconMail, IconClock } from '@tabler/icons-react'
 import { IconSunFilled } from '@tabler/icons-react'
-import Contact from '../../../public/contact-bg.png'
+import Contact from '../../../public/optimized/contact-bg.webp'
 import Faq from '@/component/contact/Faq'
 import Questions from '@/component/contact/Questions'
 import Solar from '@/component/common/ContactSection'

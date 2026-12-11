@@ -2,7 +2,7 @@
 
 import React from 'react'
 import Image from 'next/image'
-import Solar from '../../public/Solar_Faq.jpg'
+import Solar from '../../public/optimized/Solar_Faq.webp'
 import { motion } from "framer-motion"
 import {
   Accordion,

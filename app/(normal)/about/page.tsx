@@ -2,22 +2,22 @@
 
 import Image from "next/image";
 import HeroSection from "@/component/hero section/hero";
-import About from "../../../public/About_us.jpg";
-import about_1 from "../../../public/about_1.jpg";
+import About from "../../../public/optimized/About_us.webp";
+import about_1 from "../../../public/optimized/about_1.webp";
 import about_2 from "../../../public/about_2.jpg";
 import about_3 from "../../../public/about_3.jpg";
-import about_4 from "../../../public/about_4.jpg";
+import about_4 from "../../../public/optimized/about_4.webp";
 import Shield from "../../../public/Vector.svg";
 import Bulb from "../../../public/Vector_2.svg";
-import ab_vision from "../../../public/ab_vision.png";
+import ab_vision from "../../../public/optimized/ab_vision.webp";
 import heart from "../../../public/heart.svg";
 import leaf from "../../../public/leaf.svg";
 import Person1 from "../../../public/Vikram_Singh.jpg";
 import Person2 from "../../../public/Anita_Sharma.jpg";
 import Person3 from "../../../public/Rahul_Gupta.jpg";
 import Person4 from "../../../public/Sneha_Patel.jpg";
-import tab from "../../../public/tab_bgd.jpeg";
-import mobile from "../../../public/mobile_bgd.jpeg";
+import tab from "../../../public/optimized/tab_bgd.webp";
+import mobile from "../../../public/optimized/mobile_bgd.webp";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { motion } from "framer-motion";
 import QuoteForm from "@/component/Quote/Quote";

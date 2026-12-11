@@ -19,7 +19,7 @@ const steps = [
     id: "01",
     title: "Site Assessment",
     desc: "Our experts analyze your roof space, electricity consumption, and project requirements to identify the most efficient solar solution.",
-    img: "https://dg2suxnbcr839.cloudfront.net/public/rone001/website_media/step-1.png",
+    img: "/optimized/step-1.webp",
     color: "#1E88E5",
     icon: <IconSearch size={20} />,
   },
@@ -85,7 +85,7 @@ export default function ProcessSection() {
     <section className="relative pt-15 bg-slate-50 overflow-hidden font-inter ">
       {/* Background Solar Pattern Overlay */}
       <div className="absolute inset-0 ">
-        <img src="https://dg2suxnbcr839.cloudfront.net/public/rone001/website_media/process-bg.png" alt="pattern" className="w-full h-full object-cover" />
+        <img src="/optimized/process-bg.webp" alt="pattern" className="w-full h-full object-cover" />
       </div>
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-10">

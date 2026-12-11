@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import React from 'react'
 import Image from 'next/image'
-import Solar_services from '../../../public/Solar_services.jpg'
+import Solar_services from '../../../public/optimized/Solar_services.webp'
 import { IconSunFilled } from '@tabler/icons-react'
 import HeroSection from '@/component/hero section/hero'
 

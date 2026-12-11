@@ -22,7 +22,7 @@ export default function ReadyToSolar() {
       {/* Background Image Layer */}
       <div className="absolute inset-0 z-0">
         <Image 
-          src="https://dg2suxnbcr839.cloudfront.net/public/rone001/website_media/sky-bg.jpg"
+          src="/optimized/sky-bg.webp"
           alt="Sky Background" 
           fill 
           className="object-cover"

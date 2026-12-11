@@ -1,0 +1,222 @@
+[
+  {
+    "source": "public/About_us.jpg",
+    "output": "public/optimized/About_us.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/about_1.jpg",
+    "output": "public/optimized/about_1.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/about_4.jpg",
+    "output": "public/optimized/about_4.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/ab_vision.png",
+    "output": "public/optimized/ab_vision.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/tab_bgd.jpeg",
+    "output": "public/optimized/tab_bgd.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/mobile_bgd.jpeg",
+    "output": "public/optimized/mobile_bgd.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/contact-bg.png",
+    "output": "public/optimized/contact-bg.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/gallery-bg.png",
+    "output": "public/optimized/gallery-bg.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/Solar_services.jpg",
+    "output": "public/optimized/Solar_services.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/Solar_Faq.jpg",
+    "output": "public/optimized/Solar_Faq.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/gallery/IMG-20261029-WA0019.jpg.jpeg",
+    "output": "public/optimized/gallery/IMG-20261029-WA0019.webp",
+    "maxEdge": 1600
+  },
+  {
+    "source": "public/gallery/IMG-20261029-WA0022.jpg.jpeg",
+    "output": "public/optimized/gallery/IMG-20261029-WA0022.webp",
+    "maxEdge": 1600
+  },
+  {
+    "source": "public/gallery/IMG-20261029-WA0024.jpg.jpeg",
+    "output": "public/optimized/gallery/IMG-20261029-WA0024.webp",
+    "maxEdge": 1600
+  },
+  {
+    "source": "public/gallery/IMG-20261029-WA0026.jpg.jpeg",
+    "output": "public/optimized/gallery/IMG-20261029-WA0026.webp",
+    "maxEdge": 1600
+  },
+  {
+    "source": "public/gallery/IMG-20261029-WA0028.jpg.jpeg",
+    "output": "public/optimized/gallery/IMG-20261029-WA0028.webp",
+    "maxEdge": 1600
+  },
+  {
+    "source": "public/gallery/IMG-20261211-WA0020.jpg.jpeg",
+    "output": "public/optimized/gallery/IMG-20261211-WA0020.webp",
+    "maxEdge": 1600
+  },
+  {
+    "source": "public/gallery/IMG-20261211-WA0021.jpg.jpeg",
+    "output": "public/optimized/gallery/IMG-20261211-WA0021.webp",
+    "maxEdge": 1600
+  },
+  {
+    "source": "public/gallery/IMG-20261211-WA0022.jpg.jpeg",
+    "output": "public/optimized/gallery/IMG-20261211-WA0022.webp",
+    "maxEdge": 1600
+  },
+  {
+    "source": "public/gallery/IMG-20261211-WA0024.jpg.jpeg",
+    "output": "public/optimized/gallery/IMG-20261211-WA0024.webp",
+    "maxEdge": 1600
+  },
+  {
+    "source": "public/gallery/IMG-20261211-WA0026.jpg.jpeg",
+    "output": "public/optimized/gallery/IMG-20261211-WA0026.webp",
+    "maxEdge": 1600
+  },
+  {
+    "source": "public/gallery/IMG-20261211-WA0027.jpg.jpeg",
+    "output": "public/optimized/gallery/IMG-20261211-WA0027.webp",
+    "maxEdge": 1600
+  },
+  {
+    "source": "public/gallery/IMG-20261211-WA0031.jpg.jpeg",
+    "output": "public/optimized/gallery/IMG-20261211-WA0031.webp",
+    "maxEdge": 1600
+  },
+  {
+    "source": "public/gallery/IMG-20261211-WA0032.jpg.jpeg",
+    "output": "public/optimized/gallery/IMG-20261211-WA0032.webp",
+    "maxEdge": 1600
+  },
+  {
+    "source": "public/about-right.jpg",
+    "output": "public/optimized/about-right.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/logo-bg.png",
+    "output": "public/optimized/logo-bg.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/hero-banner.png",
+    "output": "public/optimized/hero-banner.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/solution-1.png",
+    "output": "public/optimized/solution-1.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/solution-2.png",
+    "output": "public/optimized/solution-2.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/solution-3.png",
+    "output": "public/optimized/solution-3.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/solution-4.png",
+    "output": "public/optimized/solution-4.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/solution-5.png",
+    "output": "public/optimized/solution-5.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/solution-6.png",
+    "output": "public/optimized/solution-6.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/step-1.png",
+    "output": "public/optimized/step-1.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/process-bg.png",
+    "output": "public/optimized/process-bg.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/solar-1.png",
+    "output": "public/optimized/solar-1.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/rajasthan.png",
+    "output": "public/optimized/rajasthan.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/sky-bg.jpg",
+    "output": "public/optimized/sky-bg.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/service-bg.jpg",
+    "output": "public/optimized/service-bg.webp",
+    "maxEdge": 1920
+  },
+  {
+    "source": "public/services/residential",
+    "output": "public/optimized/services/residential.webp",
+    "maxEdge": 1600
+  },
+  {
+    "source": "public/services/comercial",
+    "output": "public/optimized/services/comercial.webp",
+    "maxEdge": 1600
+  },
+  {
+    "source": "public/services/industry",
+    "output": "public/optimized/services/industry.webp",
+    "maxEdge": 1600
+  },
+  {
+    "source": "public/services/battery",
+    "output": "public/optimized/services/battery.webp",
+    "maxEdge": 1600
+  },
+  {
+    "source": "public/services/amc",
+    "output": "public/optimized/services/amc.webp",
+    "maxEdge": 1600
+  },
+  {
+    "source": "public/services/matering",
+    "output": "public/optimized/services/matering.webp",
+    "maxEdge": 1600
+  }
+]
