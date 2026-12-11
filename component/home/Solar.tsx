@@ -231,7 +231,7 @@ export default function Solar() {
   };
 
   return (
-    <section className="py-24 bg-linear-to-b from-[#F9FCFA] to-[#F4F9F6] font-inter">
+    <section id="solar-pricing-calculator" className="py-24 bg-linear-to-b from-[#F9FCFA] to-[#F4F9F6] font-inter">
 
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
 

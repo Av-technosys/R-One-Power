@@ -1,7 +1,8 @@
 "use client"
 
 import React from "react"
-import { motion, Variants } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
+import Image from "next/image"
 import { Badge } from "@/components/ui/badge"
 
 const projectsData = [
@@ -13,63 +14,56 @@ const projectsData = [
   { id: 6, type: "small", image: "https://dg2suxnbcr839.cloudfront.net/public/rone001/website_media/gallery-6.png", badge: "Utility", title: "Solar Farm, Rajasthan" }
 ]
 
-const cardVariants: Variants = {
-  initial: { opacity: 0, y: 20 },
-  whileInView: { 
-    opacity: 1, 
-    y: 0,
-    transition: { duration: 0.6, ease: "easeOut" } 
-  }
-}
+const cardAspectRatios = [
+  "aspect-[4/5]",
+  "aspect-[4/3]",
+  "aspect-square",
+  "aspect-[4/5]",
+  "aspect-[4/5]",
+  "aspect-[4/3]",
+]
 
 export default function ProjectGrid() {
+  const reduceMotion = useReducedMotion()
+
   return (
-    <section className="py-20 bg-white font-inter">
-      <div className="max-w-7xl mx-auto px-10">
-        
-        {/* Main Grid: 4 Columns on Desktop */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[200px]">
-          
-          {projectsData.map((project) => {
-            // Logic to decide spans based on type to match your screenshot
-            const isFeatured = project.type === "featured";
-            const isWide = project.type === "wide";
-
-            return (
-              <motion.div
-                key={project.id}
-                variants={cardVariants}
-                initial="initial"
-                whileInView="whileInView"
-                viewport={{ once: true }}
-                className={`relative rounded-[24px] overflow-hidden group shadow-sm
-                  ${isFeatured ? "lg:col-span-2 lg:row-span-2" : ""} 
-                  ${isWide ? "lg:col-span-2 lg:row-span-1" : ""}
-                  ${!isFeatured && !isWide ? "lg:col-span-1 lg:row-span-1" : ""}
-                `}
-              >
-                {/* Image */}
-                <img 
-                  src={project.image} 
+    <section className="bg-white py-12 font-inter sm:py-16 lg:py-20" aria-label="Solar project gallery">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div className="columns-1 gap-5 sm:columns-2 sm:gap-6 lg:columns-3">
+          {projectsData.map((project, index) => (
+            <motion.figure
+              key={project.id}
+              initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+              className="group mb-5 inline-block w-full break-inside-avoid overflow-hidden rounded-[24px] border border-slate-200/70 bg-white p-2 shadow-sm transition-shadow duration-300 hover:shadow-xl hover:shadow-slate-200/60 sm:mb-6"
+            >
+              <div className={`relative overflow-hidden rounded-[18px] bg-slate-100 ${cardAspectRatios[index]}`}>
+                <Image
+                  src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  fill
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none"
                 />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-transparent" />
+                <Badge className="absolute left-4 top-4 rounded-full border border-white/30 bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-800 shadow-sm backdrop-blur-md">
+                  {project.badge}
+                </Badge>
+                <span aria-hidden="true" className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-black/20 text-[11px] font-semibold text-white backdrop-blur-md">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
 
-                {/* Overlay Content */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent p-6 flex flex-col justify-end">
-                  <Badge className="self-start px-3 py-1 bg-white/20 backdrop-blur-md text-white font-bold text-[10px] rounded-full uppercase tracking-widest mb-2 border-none">
-                    {project.badge}
-                  </Badge>
-                  <h3 className={`font-black text-white font-poppins leading-tight tracking-tight
-                    ${isFeatured ? "text-2xl md:text-3xl" : "text-lg"}
-                  `}>
-                    {project.title}
-                  </h3>
-                </div>
-              </motion.div>
-            )
-          })}
-
+              <figcaption className="flex items-center gap-3 px-3 py-5 sm:px-4">
+                <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[#1E88E5]" />
+                <h3 className="font-poppins text-base font-semibold leading-snug tracking-tight text-slate-900 sm:text-lg">
+                  {project.title}
+                </h3>
+              </figcaption>
+            </motion.figure>
+          ))}
         </div>
       </div>
     </section>

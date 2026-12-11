@@ -2,6 +2,7 @@
 
 import React from "react"
 import Link from "next/link"
+import { servicesData } from "@/lib/services"
 import {
   IconPhone,
   IconMail,
@@ -24,32 +25,7 @@ const quickLinks = [
   { name: "Blog", href: "/blog" },
   { name: "Contact", href: "/contact" },
 ]
-const services = [
-  {
-    name: "Residential Solar",
-    href: "/services?tab=pm-surya-ghar",
-  },
-  {
-    name: "Commercial Solar",
-    href: "/services?tab=commercial-industrial",
-  },
-  {
-    name: "Industrial Solar",
-    href: "/services?tab=pm-kusum",
-  },
-  {
-    name: "Battery Storage",
-    href: "/services?tab=hybrid-off-grid",
-  },
-  {
-    name: "Solar AMC",
-    href: "/services?tab=open-access-resco",
-  },
-  {
-    name: "Net Metering",
-    href: "/services?tab=om-consultancy",
-  },
-]
+const services = servicesData.map(({ tabLabel, href }) => ({ name: tabLabel, href }))
 
 const certifications = [
   "MNRE Certified",

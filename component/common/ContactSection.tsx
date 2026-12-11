@@ -12,6 +12,9 @@ import {
 } from "@tabler/icons-react";
 import { Textarea } from "@/components/ui/textarea";
 
+const officeMapUrl = "https://www.google.com/maps/dir//R-One+Power+Solar,+C-86,+Gautam+Marg,+behind+Reliance+Trends,+near+vaishali+circle,+Block+C,+Vaishali+Nagar,+Jaipur,+Jaipur+Nagar+Nigam+Area,+Rajasthan+302021/@26.9024618,75.7487774,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x396db3213cb99891:0xbae51c73c4fa8d46!2m2!1d75.7425647!2d26.9144283?hl=en-IN";
+const officeMapEmbedUrl = "https://www.google.com/maps?cid=13467201544272907590&q=R-One+Power+Solar&ll=26.9144283,75.7425647&z=17&output=embed";
+
 export default function ContactSection() {
   const [formData, setFormData] = useState({
     SingleLine: "",
@@ -262,19 +265,24 @@ export default function ContactSection() {
 
               <div className="relative rounded-3xl overflow-hidden border border-gray-100 shadow-xl h-[450px] group">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d113911.3323719001!2d75.7118335165977!3d26.848529245585094!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db61232b44917%3A0xf670737f19385966!2sJaipur%2C%20Rajasthan!5e0!3m2!1sen!2sin!4v1714986700000!5m2!1sen!2sin"
+                  src={officeMapEmbedUrl}
+                  title="R-One Power office location in Vaishali Nagar, Jaipur"
                   className="w-full h-full"
                   style={{ border: 0 }}
                   allowFullScreen
                   loading="lazy"
                 ></iframe>
 
-                <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-4 py-2 rounded-lg shadow-lg flex items-center gap-2 border border-gray-100">
+                <a
+                  href={officeMapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-4 py-2 rounded-lg shadow-lg flex items-center gap-2 border border-gray-100">
                   <span className="text-[12px] font-bold text-slate-800">
                     Open in Maps
                   </span>
                   <IconExternalLink size={14} className="text-[#1E88E5]" />
-                </div>
+                </a>
               </div>
             </motion.div>
 

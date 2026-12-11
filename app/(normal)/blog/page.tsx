@@ -107,12 +107,12 @@ export default async function BlogPage() {
               <div className="lg:col-span-5 flex justify-center items-center">
                 <Link
                   href={`/blog/${featuredPost.slug}`}
-                  className="relative w-full max-w-[440px] aspect-[4/3] rounded-xl overflow-hidden shadow-2xl group-hover:scale-105 transition-transform duration-500 border border-white/10 bg-slate-900"
+                  className="relative w-full max-w-[440px] aspect-[4/3] rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-slate-900"
                 >
                   <img
                     src={getStorageImageUrl(featuredPost.mainBannerImage)}
                     alt={featuredPost.title}
-                    className="w-full h-full object-cover"
+                    className="block w-full h-full object-contain"
                   />
                 </Link>
               </div>
@@ -152,12 +152,12 @@ export default async function BlogPage() {
                     {/* Top Image Container */}
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="block relative h-56 w-full overflow-hidden bg-slate-100"
+                      className="block relative aspect-[4/3] w-full overflow-hidden bg-slate-100"
                     >
                       <img
                         src={getStorageImageUrl(post.mainBannerImage)}
                         alt={post.title}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        className="block w-full h-full object-contain"
                       />
                     </Link>
 
